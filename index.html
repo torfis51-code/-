@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تدريب القدرات - نظام متكامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        body.dark-mode .header {
+            background: rgba(26, 26, 46, 0.95);
+            color: white;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: 900;
+        }
+
+        body.dark-mode .logo-text h1 {
+            color: #8b9eff;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        body.dark-mode .logo-text p {
+            color: #aaa;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 25px;
+        }
+
+        body.dark-mode .user-info {
+            background: rgba(139, 158, 255, 0.2);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .dark-mode-toggle {
+            background: none;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .dark-mode-toggle:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        body.dark-mode .dark-mode-toggle {
+            border-color: #8b9eff;
+            color: #8b9eff;
+        }
+
+        body.dark-mode .dark-mode-toggle:hover {
+            background: #8b9eff;
+            color: #1a1a2e;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        body.dark-mode .sidebar {
+            background: rgba(26, 26, 46, 0.95);
+        }
+
+        .menu-item {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        body.dark-mode .menu-item {
+            color: #ddd;
+        }
+
+        .menu-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(-5px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .menu-icon {
+            font-size: 1.3rem;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            min-height: 600px;
+        }
+
+        body.dark-mode .main-content {
+            background: rgba(26, 26, 46, 0.95);
+            color: white;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        .exam-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-right: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .exam-card {
+            background: rgba(40, 40, 60, 0.8);
+            border-right-color: #8b9eff;
+        }
+
+        .exam-card:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .exam-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        body.dark-mode .exam-title {
+            color: #fff;
+        }
+
+        .exam-badge {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .exam-details {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        body.dark-mode .exam-details {
+            color: #aaa;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            padding: 0.8rem 2rem;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .btn-secondary {
+            background: rgba(40, 40, 60, 0.8);
+            color: #8b9eff;
+            border-color: #8b9eff;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .question-bank-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .filter-btn {
+            background: rgba(40, 40, 60, 0.8);
+            border-color: #555;
+            color: #ddd;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .question-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .question-item {
+            background: rgba(40, 40, 60, 0.8);
+        }
+
+        .question-item:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .question-type {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.3rem;
+            transition: transform 0.3s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .progress-section {
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar-container {
+            background: #e0e0e0;
+            border-radius: 20px;
+            height: 30px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .progress-bar-container {
+            background: #333;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .chart-container {
+            background: rgba(40, 40, 60, 0.8);
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .badge-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .badge-item {
+            background: rgba(40, 40, 60, 0.8);
+        }
+
+        .badge-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .badge-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-item.locked {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        .timer {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #667eea;
+            margin: 2rem 0;
+        }
+
+        body.dark-mode .timer {
+            color: #8b9eff;
+        }
+
+        .exam-question {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .exam-question {
+            background: rgba(40, 40, 60, 0.8);
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        body.dark-mode .option {
+            border-color: #555;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .option.correct {
+            border-color: #4caf50;
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .option.wrong {
+            border-color: #f44336;
+            background: rgba(244, 67, 54, 0.1);
+        }
+
+        .study-plan-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark-mode .study-plan-item {
+            background: rgba(40, 40, 60, 0.8);
+        }
+
+        .plan-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        body.dark-mode .leaderboard-item {
+            background: rgba(40, 40, 60, 0.8);
+        }
+
+        .rank-badge {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .rank-badge.gold {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #333;
+        }
+
+        .rank-badge.silver {
+            background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+            color: #333;
+        }
+
+        .rank-badge.bronze {
+            background: linear-gradient(135deg, #cd7f32, #e8b87d);
+            color: white;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body.dark-mode .section-title {
+            color: #fff;
+        }
+
+        .tips-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            border-right: 4px solid #667eea;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        body.dark-mode .search-bar {
+            background: rgba(40, 40, 60, 0.8);
+            border-color: #555;
+            color: white;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">🎯</div>
+            <div class="logo-text">
+                <h1>منصة تدريب القدرات</h1>
+                <p>نظام تدريب ذكي ومتكامل</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="user-info">
+                <div class="user-avatar">أح</div>
+                <span>أحمد محمد</span>
+            </div>
+            <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙 الوضع الليلي</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="sidebar">
+                <div class="menu-item active" onclick="showSection('home')">
+                    <span class="menu-icon">🏠</span>
+                    <span>الرئيسية</span>
+                </div>
+                <div class="menu-item" onclick="showSection('exams')">
+                    <span class="menu-icon">📝</span>
+                    <span>الاختبارات</span>
+                </div>
+                <div class="menu-item" onclick="showSection('study-plan')">
+                    <span class="menu-icon">📚</span>
+                    <span>خطة المذاكرة</span>
+                </div>
+                <div class="menu-item" onclick="showSection('progress')">
+                    <span class="menu-icon">📊</span>
+                    <span>متابعة التقدم</span>
+                </div>
+                <div class="menu-item" onclick="showSection('questions')">
+                    <span class="menu-icon">💡</span>
+                    <span>بنك الأسئلة</span>
+                </div>
+                <div class="menu-item" onclick="showSection('challenges')">
+                    <span class="menu-icon">🏆</span>
+                    <span>التحديات والجوائز</span>
+                </div>
+                <div class="menu-item" onclick="showSection('ai-assistant')">
+                    <span class="menu-icon">🤖</span>
+                    <span>المساعد الذكي</span>
+                </div>
+                <div class="menu-item" onclick="showSection('tips')">
+                    <span class="menu-icon">💭</span>
+                    <span>نصائح واستراتيجيات</span>
+                </div>
+                <div class="menu-item" onclick="showSection('focus')">
+                    <span class="menu-icon">⏱️</span>
+                    <span>وضع التركيز</span>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- الصفحة الرئيسية -->
+                <div id="home" class="content-section active">
+                    <div class="section-title">🏠 لوحة التحكم الرئيسية</div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>85%</h3>
+                            <p>المعدل العام</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>23</h3>
+                            <p>اختبار مكتمل</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>450</h3>
+                            <p>سؤال محلول</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>15</h3>
+                            <p>يوم متتالي</p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">📈 تقدمك اليومي</h3>
+                    <div class="progress-section">
+                        <p>القسم الكمي</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 75%">75%</div>
+                        </div>
+                        <p>القسم اللفظي</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 60%">60%</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">🎯 الاختبارات القادمة</h3>
+                    <div class="exam-card">
+                        <div class="exam-header">
+                            <div class="exam-title">اختبار تجريبي كامل - المستوى المتقدم</div>
+                            <div class="exam-badge">موصى به</div>
+                        </div>
+                        <div class="exam-details">
+                            <span>⏱️ 120 دقيقة</span>
+                            <span>📝 80 سؤال</span>
+                            <span>🎯 كمي + لفظي</span>
+                        </div>
+                        <button class="btn-primary" onclick="startExam('full')">ابدأ الاختبار</button>
+                    </div>
+                </div>
+
+                <!-- الاختبارات -->
+                <div id="exams" class="content-section">
+                    <div class="section-title">📝 الاختبارات التجريبية</div>
+                    
+                    <div class="exam-card">
+                        <div class="exam-header">
+                            <div class="exam-title">اختبار كمي - المستوى الأول</div>
+                            <div class="exam-badge">مبتدئ</div>
+                        </div>
+                        <div class="exam-details">
+                            <span>⏱️ 45 دقيقة</span>
+                            <span>📝 30 سؤال</span>
+                            <span>🎯 نسب - حساب - هندسة</span>
+                        </div>
+                        <button class="btn-primary" onclick="startExam('quant1')">ابدأ الاختبار</button>
+                        <button class="btn-secondary" style="margin-right: 1rem;">عرض النتائج السابقة</button>
+                    </div>
+
+                    <div class="exam-card">
+                        <div class="exam-header">
+                            <div class="exam-title">اختبار لفظي - المستوى الأول</div>
+                            <div class="exam-badge">مبتدئ</div>
+                        </div>
+                        <div class="exam-details">
+                            <span>⏱️ 40 دقيقة</span>
+                            <span>📝 35 سؤال</span>
+                            <span>🎯 استيعاب - تناظر - إكمال</span>
+                        </div>
+                        <button class="btn-primary" onclick="startExam('verbal1')">ابدأ الاختبار</button>
+                        <button class="btn-secondary" style="margin-right: 1rem;">عرض النتائج السابقة</button>
+                    </div>
+
+                    <div class="exam-card">
+                        <div class="exam-header">
+                            <div class="exam-title">اختبار سريع يومي</div>
+                            <div class="exam-badge">⚡ سريع</div>
+                        </div>
+                        <div class="exam-details">
+                            <span>⏱️ 15 دقيقة</span>
+                            <span>📝 10 أسئلة</span>
+                            <span>🎯 مختلط</span>
+                        </div>
+                        <button class="btn-primary" onclick="startExam('daily')">ابدأ الآن</button>
+                    </div>
+
+                    <div class="exam-card">
+                        <div class="exam-header">
+                            <div class="exam-title">محاكاة الاختبار الحقيقي</div>
+                            <div class="exam-badge">🔥 متقدم</div>
+                        </div>
+                        <div class="exam-details">
+                            <span>⏱️ 150 دقيقة</span>
+                            <span>📝 100 سؤال</span>
+                            <span>🎯 محاكاة كاملة</span>
+                        </div>
+                        <button class="btn-primary" onclick="startExam('simulation')">ابدأ المحاكاة</button>
+                    </div>
+                </div>
+
+                <!-- خطة المذاكرة -->
+                <div id="study-plan" class="content-section">
+                    <div class="section-title">📚 خطة المذاكرة الذكية</div>
+                    
+                    <div class="chart-container">
+                        <h3>📅 جدول الأسبوع</h3>
+                        <div style="margin-top: 1.5rem;">
